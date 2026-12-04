@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Download and verify the frozen public site; output has no runtime host dependency."""
 import argparse
+from contextlib import contextmanager
+from io import BytesIO
+from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
@@ -14,7 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent
 PRODUCTION_BASE = 'https://jie-visual-archive.vercel.app/'
-MANIFEST_SHA256 = 'd4b0a92c5db708e29eefb062e0573c2b41ac2019d401ba6f06ad74c15f193ec1'
+MANIFEST_SHA256 = '5402dc2e822b92d12fd3a1ab14c5930e6bfd831bc60f09fdc2d97c38a8fdb6e9'
 
 def require(condition, message):
     if not condition:
@@ -37,8 +40,8 @@ def main():
     require(hashlib.sha256(manifest_bytes).hexdigest() == MANIFEST_SHA256, 'Public manifest SHA-256 mismatch')
     manifest = json.loads(manifest_bytes)
     entries = manifest['files']
-    require(len(entries) == len({entry['path'] for entry in entries}) == 281, 'Unexpected or duplicate public file list')
-    require(sum(entry['bytes'] for entry in entries) == manifest['totalBytes'] == 124418795, 'Unexpected public byte count')
+    require(len(entries) == len({entry['path'] for entry in entries}) == 321, 'Unexpected or duplicate public file list')
+    require(sum(entry['bytes'] for entry in entries) == manifest['totalBytes'] == 136103708, 'Unexpected public byte count')
     for entry in entries:
         relative = PurePosixPath(entry['path'])
         require(not relative.is_absolute() and relative.as_posix() == entry['path'], 'Noncanonical public path rejected')
@@ -57,21 +60,38 @@ def main():
             # Python 3.9 compatibility: all requests are GET, preserving 307/308 semantics.
             return self.http_error_302(request, response, 307, message, headers)
 
+    archive_path = ROOT / 'site-update.zip'
+    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == '804ce7dc5fe2e55005a1595a3517ca7e1583296e0aec4ffbca284e73f305e736', 'Site update ZIP SHA-256 mismatch')
+    entry_sizes = {entry['path']: entry['bytes'] for entry in entries}
+    replacements = {}
+    with ZipFile(archive_path) as archive:
+        for info in archive.infolist():
+            require(info.filename not in replacements and entry_sizes.get(info.filename) == info.file_size, 'Unexpected site update member')
+            replacements[info.filename] = archive.read(info)
+
+    @contextmanager
+    def open_public_file(entry):
+        name = entry['path']
+        if name in replacements:
+            with BytesIO(replacements[name]) as body:
+                yield body
+            return
+        relative = '' if name == 'index.html' else name
+        request = Request(urljoin(base, relative), headers={'Accept-Encoding': 'identity'})
+        with build_opener(SameOriginRedirects()).open(request, timeout=30) as response:
+            require(response.status == 200, 'Non-200 response for ' + name)
+            require(origin(response.url) == expected_origin, 'Unexpected response origin')
+            require(response.headers.get('content-encoding') in (None, 'identity'), 'Unexpected encoded response')
+            yield response
+
     staging = Path(tempfile.mkdtemp(prefix='.download-stage-', dir=ROOT))
     try:
         def download(entry):
-            # Vercel canonicalizes index.html to /. Fetching / directly avoids that redirect.
-            relative = '' if entry['path'] == 'index.html' else entry['path']
-            url = urljoin(base, relative)
             destination = staging / entry['path']
             destination.parent.mkdir(parents=True, exist_ok=True)
             checksum = hashlib.sha256()
             size = 0
-            request = Request(url, headers={'Accept-Encoding': 'identity'})
-            with build_opener(SameOriginRedirects()).open(request, timeout=30) as response:
-                require(response.status == 200, 'Non-200 response for ' + entry['path'])
-                require(origin(response.url) == expected_origin, 'Unexpected response origin')
-                require(response.headers.get('content-encoding') in (None, 'identity'), 'Unexpected encoded response')
+            with open_public_file(entry) as response:
                 with destination.open('xb') as target:
                     for chunk in iter(lambda: response.read(65536), b''):
                         size += len(chunk)
@@ -97,7 +117,7 @@ def main():
                 for job in jobs:
                     job.cancel()
                 raise
-        require(completed == 281 and byte_count == 124418795, 'Incomplete public download')
+        require(completed == 321 and byte_count == 136103708, 'Incomplete public download')
         actual = sorted(p.relative_to(staging).as_posix() for p in staging.rglob('*') if p.is_file())
         require(actual == sorted(entry['path'] for entry in entries), 'Unexpected output file')
         for parent, directories, _ in os.walk(staging):

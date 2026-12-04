@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "albums": 67,
-  "photos": 67,
-  "imageFiles": 274,
-  "totalBytes": 124418795,
+  "albums": 71,
+  "photos": 71,
+  "imageFiles": 314,
+  "totalBytes": 136103708,
   "files": [
     {
       "path": "album-overlay.js",
-      "bytes": 17044,
-      "sha256": "da35fe8fdcc00b7e01394eeeec4c5d4523a5a4da076ff44f5510e1787ae9a57c",
-      "sourceSha256": "da35fe8fdcc00b7e01394eeeec4c5d4523a5a4da076ff44f5510e1787ae9a57c"
+      "bytes": 17948,
+      "sha256": "6e1e91e98b7b1fa0dbded089d01030a3c03ee20d548c8cc9ad54d1603374dd7d",
+      "sourceSha256": "6e1e91e98b7b1fa0dbded089d01030a3c03ee20d548c8cc9ad54d1603374dd7d"
     },
     {
       "path": "app.js",
-      "bytes": 12718,
-      "sha256": "e3a2ab1eff2789e611d75102dcff367de391b6ce1b888071508033261cc7f247",
-      "sourceSha256": "e3a2ab1eff2789e611d75102dcff367de391b6ce1b888071508033261cc7f247"
+      "bytes": 15754,
+      "sha256": "085f38c160b1f82c028d4c53aa4b030c0b55d53381fc568bfc65d033ef4af00e",
+      "sourceSha256": "085f38c160b1f82c028d4c53aa4b030c0b55d53381fc568bfc65d033ef4af00e"
     },
     {
       "path": "assets/eno/eno-001-cover.webp",
@@ -811,9 +811,249 @@
     },
     {
       "path": "assets/favicon.svg",
-      "bytes": 231,
-      "sha256": "3fa1a6d55418b134cfe628bf416c575baca9f7075befdd85a2cadc3b5f849559",
-      "sourceSha256": "3fa1a6d55418b134cfe628bf416c575baca9f7075befdd85a2cadc3b5f849559"
+      "bytes": 250,
+      "sha256": "0d6e233da6e94b944f45079a8060657fc6870daa053ffa24cc343031603c3562",
+      "sourceSha256": "0d6e233da6e94b944f45079a8060657fc6870daa053ffa24cc343031603c3562"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w1195.jpg",
+      "bytes": 181531,
+      "sha256": "13d07b94a163952a8a7dda9c46a8db9d196176805a3c008572bfea1a152703d7",
+      "sourceSha256": "13d07b94a163952a8a7dda9c46a8db9d196176805a3c008572bfea1a152703d7"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w1195.webp",
+      "bytes": 86272,
+      "sha256": "94f84e31f023dcf272e80a03afea80cdf7f0225fbbd73e5eba6bad0b828979c6",
+      "sourceSha256": "94f84e31f023dcf272e80a03afea80cdf7f0225fbbd73e5eba6bad0b828979c6"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w1792.jpg",
+      "bytes": 350788,
+      "sha256": "88b52f503926a9abee4e4190476c89dfc49ab251de14db53333c779bc007dad0",
+      "sourceSha256": "88b52f503926a9abee4e4190476c89dfc49ab251de14db53333c779bc007dad0"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w1792.webp",
+      "bytes": 154816,
+      "sha256": "1eadca854c376ddf4f23f565f1161ae0871e0c88537c1c1b7c917b7f8f31d23c",
+      "sourceSha256": "1eadca854c376ddf4f23f565f1161ae0871e0c88537c1c1b7c917b7f8f31d23c"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w2240.jpg",
+      "bytes": 520942,
+      "sha256": "5a9199ef1b55f073fb7dbd684ccac3cb5fe3cd562488b1a217981d2e56560d44",
+      "sourceSha256": "5a9199ef1b55f073fb7dbd684ccac3cb5fe3cd562488b1a217981d2e56560d44"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w2240.webp",
+      "bytes": 217962,
+      "sha256": "a711f0e660da979f365530c363c43f8cb9caf3dcaaeaaa354290b09bf9819635",
+      "sourceSha256": "a711f0e660da979f365530c363c43f8cb9caf3dcaaeaaa354290b09bf9819635"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w358.jpg",
+      "bytes": 28104,
+      "sha256": "cc7a212cf5e2f43a47fd5485a82fae88be4b53070200f3e3457236129a41dfb5",
+      "sourceSha256": "cc7a212cf5e2f43a47fd5485a82fae88be4b53070200f3e3457236129a41dfb5"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w358.webp",
+      "bytes": 14964,
+      "sha256": "aa703073cfcfae4e38cdc16c4dcaf3d6d3394bf4f0c70be02ef13a0aa2951618",
+      "sourceSha256": "aa703073cfcfae4e38cdc16c4dcaf3d6d3394bf4f0c70be02ef13a0aa2951618"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w717.jpg",
+      "bytes": 80520,
+      "sha256": "ac28eedef941ea5f9912262a443b1bea82a923169aa035b6f77ab1fdad09f786",
+      "sourceSha256": "ac28eedef941ea5f9912262a443b1bea82a923169aa035b6f77ab1fdad09f786"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-carapace/ab7361bb6d293b06-srgb-v1-webp90-jpeg92/w717.webp",
+      "bytes": 40352,
+      "sha256": "58e01658a9a6ee04a173cd3589dad2e129fcea4bea9d441180dd6793315daa70",
+      "sourceSha256": "58e01658a9a6ee04a173cd3589dad2e129fcea4bea9d441180dd6793315daa70"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w1143.jpg",
+      "bytes": 214446,
+      "sha256": "7d790dc4790860c68993f9829e719ced54497eb51072bde4b6464020264e228d",
+      "sourceSha256": "7d790dc4790860c68993f9829e719ced54497eb51072bde4b6464020264e228d"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w1143.webp",
+      "bytes": 96410,
+      "sha256": "ff57470b66bc1705f511a443bdf81625234189cfa3cc51e64e215631225eda14",
+      "sourceSha256": "ff57470b66bc1705f511a443bdf81625234189cfa3cc51e64e215631225eda14"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w1714.jpg",
+      "bytes": 495661,
+      "sha256": "901a7a2045e50f8450b804590f8b67dd60ddcfc5e40b23ce00a1b85fed583b51",
+      "sourceSha256": "901a7a2045e50f8450b804590f8b67dd60ddcfc5e40b23ce00a1b85fed583b51"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w1714.webp",
+      "bytes": 207048,
+      "sha256": "f27c611f9f498085cf78bd29550969c8cfc1c41e818c050d9ba867a02aff44fd",
+      "sourceSha256": "f27c611f9f498085cf78bd29550969c8cfc1c41e818c050d9ba867a02aff44fd"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w2143.jpg",
+      "bytes": 802905,
+      "sha256": "88489a148b04b55f5024356db880127f7ff364d3233082a3a81ffea764e666ee",
+      "sourceSha256": "88489a148b04b55f5024356db880127f7ff364d3233082a3a81ffea764e666ee"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w2143.webp",
+      "bytes": 323964,
+      "sha256": "e8a2fad73a3cb965e7ecd747d941d16d1ae2467ad480ce0eb83be7bfe6660936",
+      "sourceSha256": "e8a2fad73a3cb965e7ecd747d941d16d1ae2467ad480ce0eb83be7bfe6660936"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w343.jpg",
+      "bytes": 26606,
+      "sha256": "94242d68da46849b2274d51c4b840dc7f80ab9cc2c73bf645fea2c53397db555",
+      "sourceSha256": "94242d68da46849b2274d51c4b840dc7f80ab9cc2c73bf645fea2c53397db555"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w343.webp",
+      "bytes": 12976,
+      "sha256": "f5e044442f9c07fca5543cce27d9e8a8d3e4ca8a070e125e558694a3e4ed6b1f",
+      "sourceSha256": "f5e044442f9c07fca5543cce27d9e8a8d3e4ca8a070e125e558694a3e4ed6b1f"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w686.jpg",
+      "bytes": 83183,
+      "sha256": "7911ef0f4d38f23656acd5e4094e901af8a80fd4d36204433a9c4cb83850292e",
+      "sourceSha256": "7911ef0f4d38f23656acd5e4094e901af8a80fd4d36204433a9c4cb83850292e"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-crevice/998cd8130ead12ae-srgb-v1-webp90-jpeg92/w686.webp",
+      "bytes": 39454,
+      "sha256": "242f87c531e1209dd3c24d4c5b3de8fc617748c2c71b527d434353b25edc3838",
+      "sourceSha256": "242f87c531e1209dd3c24d4c5b3de8fc617748c2c71b527d434353b25edc3838"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w1195.jpg",
+      "bytes": 509821,
+      "sha256": "c46eef906ecbda801e456a45196a8752ead2bd3ac118e9f5b135832e4cb1d66a",
+      "sourceSha256": "c46eef906ecbda801e456a45196a8752ead2bd3ac118e9f5b135832e4cb1d66a"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w1195.webp",
+      "bytes": 297718,
+      "sha256": "7a5e6d576068b7d3b20e89ab5f044284ffb437eaf5e80631f515d166611889a6",
+      "sourceSha256": "7a5e6d576068b7d3b20e89ab5f044284ffb437eaf5e80631f515d166611889a6"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w1792.jpg",
+      "bytes": 1122916,
+      "sha256": "87cdda62c844b533d11862b09737450b9128df773657bc3342a06c235779dcfa",
+      "sourceSha256": "87cdda62c844b533d11862b09737450b9128df773657bc3342a06c235779dcfa"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w1792.webp",
+      "bytes": 660276,
+      "sha256": "292f0d9de9af6a99e03bbd653f70d52728fb5fb98978326f65660907f5c111df",
+      "sourceSha256": "292f0d9de9af6a99e03bbd653f70d52728fb5fb98978326f65660907f5c111df"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w2240.jpg",
+      "bytes": 1690026,
+      "sha256": "71e6d3022c3f76a288a4feaf0b79f7f5c1b2a4fba9698a0c97d8ef26ce1fc3a1",
+      "sourceSha256": "71e6d3022c3f76a288a4feaf0b79f7f5c1b2a4fba9698a0c97d8ef26ce1fc3a1"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w2240.webp",
+      "bytes": 975072,
+      "sha256": "48d789f566c7ce465c9a5a3e694616d8ba5778a24b32bf7b428a9b29630ab905",
+      "sourceSha256": "48d789f566c7ce465c9a5a3e694616d8ba5778a24b32bf7b428a9b29630ab905"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w358.jpg",
+      "bytes": 49856,
+      "sha256": "eb07ef42c2f679a8894c8050fdfcc2bcfc62dca713031b630aa2748dc7e11026",
+      "sourceSha256": "eb07ef42c2f679a8894c8050fdfcc2bcfc62dca713031b630aa2748dc7e11026"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w358.webp",
+      "bytes": 27548,
+      "sha256": "7074c0b16738bf281c0cdf298214730216abbc0553b6bf6d5202ea49dc95d254",
+      "sourceSha256": "7074c0b16738bf281c0cdf298214730216abbc0553b6bf6d5202ea49dc95d254"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w717.jpg",
+      "bytes": 177495,
+      "sha256": "006afafc7f2bdaac263aab7d510e2310a6da0f0faa790613da21654b85452ce4",
+      "sourceSha256": "006afafc7f2bdaac263aab7d510e2310a6da0f0faa790613da21654b85452ce4"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-palm/6422ae4682b60d6e-srgb-v1-webp90-jpeg92/w717.webp",
+      "bytes": 101570,
+      "sha256": "5f3939a7ad1d3f989d5324938949b3fc57508439d662d90a6d32d9eaaf540a6d",
+      "sourceSha256": "5f3939a7ad1d3f989d5324938949b3fc57508439d662d90a6d32d9eaaf540a6d"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w1143.jpg",
+      "bytes": 217692,
+      "sha256": "6c6816acab6b32ee15ad70d54bd632e35a42f8d0f46ec6f21e2560658e82609f",
+      "sourceSha256": "6c6816acab6b32ee15ad70d54bd632e35a42f8d0f46ec6f21e2560658e82609f"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w1143.webp",
+      "bytes": 114082,
+      "sha256": "06c364e5e3f4647968b1da67e01a936276b448e7eb8ff8b4f5212be694076ecc",
+      "sourceSha256": "06c364e5e3f4647968b1da67e01a936276b448e7eb8ff8b4f5212be694076ecc"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w1714.jpg",
+      "bytes": 428011,
+      "sha256": "48a0a272f976029c3df732f50b6ff0fff4cea8881eb9d2e8e8003f6cc82ab2e5",
+      "sourceSha256": "48a0a272f976029c3df732f50b6ff0fff4cea8881eb9d2e8e8003f6cc82ab2e5"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w1714.webp",
+      "bytes": 208556,
+      "sha256": "f8396ec9916aba9b298e33024552b972728128cfd850ad9586ebfcd508ef4066",
+      "sourceSha256": "f8396ec9916aba9b298e33024552b972728128cfd850ad9586ebfcd508ef4066"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w2143.jpg",
+      "bytes": 626869,
+      "sha256": "32bc0bfe11326aad74b7b5c018c65875c174413b0a8822c123459e43ab18c6e5",
+      "sourceSha256": "32bc0bfe11326aad74b7b5c018c65875c174413b0a8822c123459e43ab18c6e5"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w2143.webp",
+      "bytes": 287714,
+      "sha256": "376d70f0da5e36add04830753c3c285425304650030ed49e4ae54c0b27f02a4b",
+      "sourceSha256": "376d70f0da5e36add04830753c3c285425304650030ed49e4ae54c0b27f02a4b"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w343.jpg",
+      "bytes": 30996,
+      "sha256": "bce0f3f5a47e03f7e8a715d6d435ced7ec92c4c6d404b04e9d66b4095c2c24f4",
+      "sourceSha256": "bce0f3f5a47e03f7e8a715d6d435ced7ec92c4c6d404b04e9d66b4095c2c24f4"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w343.webp",
+      "bytes": 17730,
+      "sha256": "63d30002fdfa035536191a6503261b3625a8615b30e6c66ae987a0b4d99c8c47",
+      "sourceSha256": "63d30002fdfa035536191a6503261b3625a8615b30e6c66ae987a0b4d99c8c47"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w686.jpg",
+      "bytes": 94238,
+      "sha256": "1d6fa372b23074a67e5267a7dac9c7deeacf08d525d231a4a95597d159b9df22",
+      "sourceSha256": "1d6fa372b23074a67e5267a7dac9c7deeacf08d525d231a4a95597d159b9df22"
+    },
+    {
+      "path": "assets/responsive/projects/aigc-perch/01c40f0c4574f140-srgb-v1-webp90-jpeg92/w686.webp",
+      "bytes": 52008,
+      "sha256": "4d0ba1821d83a15586d0bc39fe2c6410c393730bad2b00a827c6810d7444f1c0",
+      "sourceSha256": "4d0ba1821d83a15586d0bc39fe2c6410c393730bad2b00a827c6810d7444f1c0"
     },
     {
       "path": "assets/responsive/projects/eno-001/142a108274da90d1-srgb-v1-webp90-jpeg92/w1996.jpg",
@@ -1669,15 +1909,15 @@
     },
     {
       "path": "content.js",
-      "bytes": 86046,
-      "sha256": "1a9bed6e7764bd2b98006281e273cd1bf2d8f03a6b88fbe3235483b3d3563eb5",
-      "sourceSha256": "3a749c17e397409ddcafc29385e36f2b5d9c3a7a469b0e322da5f79cdce4091c"
+      "bytes": 96606,
+      "sha256": "880209361aa559f23e93ee896abb0329217cde94fd227e4bbec9e66d21714f33",
+      "sourceSha256": "d7d3fc947201f909ce0204e992879b715a23a5504a0d2923870119e933d965a7"
     },
     {
       "path": "index.html",
-      "bytes": 2274,
-      "sha256": "c46cfd93b60c41175a31f248e35e8f3cbba7a8293f9b598d9d178559dc1ccbf8",
-      "sourceSha256": "c46cfd93b60c41175a31f248e35e8f3cbba7a8293f9b598d9d178559dc1ccbf8"
+      "bytes": 2329,
+      "sha256": "e3d6cb557e52afe5db1562ca7336675c5f12df74adfa3d67264494b56c1cc399",
+      "sourceSha256": "e3d6cb557e52afe5db1562ca7336675c5f12df74adfa3d67264494b56c1cc399"
     },
     {
       "path": "photo-loading.js",
@@ -1687,9 +1927,9 @@
     },
     {
       "path": "style.css",
-      "bytes": 25351,
-      "sha256": "85e74cd11e694155670dc822f85eb8ecf26b2d6850aa34a3a2373486cfb187a0",
-      "sourceSha256": "85e74cd11e694155670dc822f85eb8ecf26b2d6850aa34a3a2373486cfb187a0"
+      "bytes": 26592,
+      "sha256": "5158fb24afcaa1df248fa2e0176e18d542875f51832a5e96214917ef42da1cbf",
+      "sourceSha256": "5158fb24afcaa1df248fa2e0176e18d542875f51832a5e96214917ef42da1cbf"
     }
   ]
 }
