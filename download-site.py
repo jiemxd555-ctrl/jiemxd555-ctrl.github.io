@@ -1,135 +1,64 @@
 #!/usr/bin/env python3
-"""Download and verify the frozen public site; output has no runtime host dependency."""
-import argparse
-from contextlib import contextmanager
-from io import BytesIO
-from zipfile import ZipFile
-from concurrent.futures import ThreadPoolExecutor, as_completed
+"""Restore a verified Tier A GitHub Pages release from this checkout."""
 import hashlib
 import json
-import os
-from pathlib import Path, PurePosixPath
-import shutil
+from io import BytesIO
+from pathlib import Path
+import re
 import tempfile
-from urllib.error import HTTPError
-from urllib.parse import urljoin, urlparse
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-PRODUCTION_BASE = 'https://jie-visual-archive.vercel.app/'
-MANIFEST_SHA256 = '1e788d8087433e30f4c81e6303cbfb2c1ed928a62379e022af443605e0796cf8'
+MANIFEST_SHA256 = '9611e316079e05c28565af2bd25ebe7109d64d8f15fa528f82a97e6122f9f5ad'
+PARTS = {'site-update.zip': 'c135b4ffb25774ed8008259e18be954014ce2490e11ac219fb588f77e3b38677', 'site-update-02.zip': 'cd7a646574e29424cf12d1c6f7363c97de4251f013854706b89783066b2025cf', 'site-update-03.zip': '841e2ecd23c217e9468719370ac5d2b7b5611e3261731772a90e744bad0ba9ed', 'site-update-04.zip': '3d8ccecf48207774a15a1680fc7d1672be6ed49bd4139e0fe7c20d84cd40aa4f'}
+ENTRIES = {'index.html', 'robots.txt', 'app.js', 'content.js', 'photo-loading.js',
+           'album-overlay.js', 'style.css', 'assets/favicon.svg'}
 
-def require(condition, message):
-    if not condition:
-        raise RuntimeError(message)
 
-def origin(url):
-    parsed = urlparse(url)
-    return parsed.scheme, parsed.hostname, parsed.port
+def checked_file(path, expected):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f'Missing or invalid package file: {path.name}')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise ValueError(f'Checksum mismatch: {path.name}')
+    return data
+
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--base-url', default=PRODUCTION_BASE, help='Production default; only loopback HTTP alternatives are allowed for local verification')
-    args = parser.parse_args()
-    base = args.base_url.rstrip('/') + '/'
-    parsed = urlparse(base)
-    require(not parsed.username and not parsed.password and not parsed.query and not parsed.fragment, 'Unexpected base URL credentials or query')
-    require(base == PRODUCTION_BASE or (parsed.scheme == 'http' and parsed.hostname in ('localhost', '127.0.0.1', '::1')), 'Alternate bases must be local loopback HTTP')
-    expected_origin = origin(base)
-    manifest_bytes = (ROOT / 'public-files.sha256.json').read_bytes()
-    require(hashlib.sha256(manifest_bytes).hexdigest() == MANIFEST_SHA256, 'Public manifest SHA-256 mismatch')
-    manifest = json.loads(manifest_bytes)
-    entries = manifest['files']
-    require(len(entries) == len({entry['path'] for entry in entries}) == 321, 'Unexpected or duplicate public file list')
-    require(sum(entry['bytes'] for entry in entries) == manifest['totalBytes'] == 136103706, 'Unexpected public byte count')
-    for entry in entries:
-        relative = PurePosixPath(entry['path'])
-        require(not relative.is_absolute() and relative.as_posix() == entry['path'], 'Noncanonical public path rejected')
-        require(all(part not in ('.', '..') and not part.startswith('.') for part in relative.parts), 'Unsafe public path rejected')
-        require('originals' not in relative.parts and 'admin' not in relative.parts, 'Nonpublic path rejected')
+    manifest = json.loads(checked_file(ROOT / 'public-files.sha256.json', MANIFEST_SHA256))
+    if manifest.get('tier') != 'A' or manifest.get('schemaVersion') != 2 or not PARTS:
+        raise ValueError('Expected a Tier A release')
+    entries = {row['path']: row for row in manifest['files']}
+    if len(entries) != len(manifest['files']) or not ENTRIES.issubset(entries):
+        raise ValueError('Invalid manifest entries')
+    if any(name not in ENTRIES and not re.fullmatch(r'assets/display/[a-f0-9]{24}\.(webp|jpg)', name) for name in entries):
+        raise ValueError('Unexpected public path')
     output = ROOT / '_site'
-    require(not output.exists() and not output.is_symlink(), 'Output _site already exists; refusing to overwrite')
+    if output.exists() or output.is_symlink():
+        raise FileExistsError('Use a clean checkout with no existing _site')
+    seen = set()
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix='.restore-') as temp:
+        staged = Path(temp) / '_site'
+        staged.mkdir(mode=0o755)
+        for part, checksum in PARTS.items():
+            with ZipFile(BytesIO(checked_file(ROOT / part, checksum))) as archive:
+                for member in archive.infolist():
+                    name = member.filename
+                    if name in seen or name not in entries or member.file_size != entries[name]['bytes']:
+                        raise ValueError(f'Unexpected archive member: {name}')
+                    data = archive.read(member)
+                    if hashlib.sha256(data).hexdigest() != entries[name]['sha256']:
+                        raise ValueError(f'File checksum mismatch: {name}')
+                    target = staged / name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with target.open('xb') as out:
+                        out.write(data)
+                    seen.add(name)
+        if seen != set(entries):
+            raise ValueError('Incomplete release')
+        staged.rename(output)
+    print(json.dumps({'output': '_site', 'verifiedFiles': len(seen), 'verifiedBytes': manifest['totalBytes']}))
 
-    class SameOriginRedirects(HTTPRedirectHandler):
-        def redirect_request(self, request, response, code, message, headers, destination):
-            if origin(destination) != expected_origin:
-                raise HTTPError(request.full_url, code, 'Cross-origin redirect rejected', headers, response)
-            return super().redirect_request(request, response, code, message, headers, destination)
-
-        def http_error_308(self, request, response, code, message, headers):
-            # Python 3.9 compatibility: all requests are GET, preserving 307/308 semantics.
-            return self.http_error_302(request, response, 307, message, headers)
-
-    archive_path = ROOT / 'site-update.zip'
-    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == 'a8ba4d9437300b8b30af841799249268c52d51134777682bab8c75a2408f3e19', 'Site update ZIP SHA-256 mismatch')
-    entry_sizes = {entry['path']: entry['bytes'] for entry in entries}
-    replacements = {}
-    with ZipFile(archive_path) as archive:
-        for info in archive.infolist():
-            require(info.filename not in replacements and entry_sizes.get(info.filename) == info.file_size, 'Unexpected site update member')
-            replacements[info.filename] = archive.read(info)
-
-    @contextmanager
-    def open_public_file(entry):
-        name = entry['path']
-        if name in replacements:
-            with BytesIO(replacements[name]) as body:
-                yield body
-            return
-        relative = '' if name == 'index.html' else name
-        request = Request(urljoin(base, relative), headers={'Accept-Encoding': 'identity'})
-        with build_opener(SameOriginRedirects()).open(request, timeout=30) as response:
-            require(response.status == 200, 'Non-200 response for ' + name)
-            require(origin(response.url) == expected_origin, 'Unexpected response origin')
-            require(response.headers.get('content-encoding') in (None, 'identity'), 'Unexpected encoded response')
-            yield response
-
-    staging = Path(tempfile.mkdtemp(prefix='.download-stage-', dir=ROOT))
-    try:
-        def download(entry):
-            destination = staging / entry['path']
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            checksum = hashlib.sha256()
-            size = 0
-            with open_public_file(entry) as response:
-                with destination.open('xb') as target:
-                    for chunk in iter(lambda: response.read(65536), b''):
-                        size += len(chunk)
-                        require(size <= entry['bytes'], 'Oversized response for ' + entry['path'])
-                        checksum.update(chunk)
-                        target.write(chunk)
-            require(size == entry['bytes'], 'Byte count mismatch for ' + entry['path'])
-            require(checksum.hexdigest() == entry['sha256'], 'SHA-256 mismatch for ' + entry['path'])
-            destination.chmod(0o644)
-            return size
-
-        completed = 0
-        byte_count = 0
-        with ThreadPoolExecutor(max_workers=4) as executor:
-            jobs = [executor.submit(download, entry) for entry in entries]
-            try:
-                for job in as_completed(jobs):
-                    byte_count += job.result()
-                    completed += 1
-                    if completed % 40 == 0:
-                        print(json.dumps({'verified_files': completed, 'bytes': byte_count}), flush=True)
-            except BaseException:
-                for job in jobs:
-                    job.cancel()
-                raise
-        require(completed == 321 and byte_count == 136103706, 'Incomplete public download')
-        actual = sorted(p.relative_to(staging).as_posix() for p in staging.rglob('*') if p.is_file())
-        require(actual == sorted(entry['path'] for entry in entries), 'Unexpected output file')
-        for parent, directories, _ in os.walk(staging):
-            Path(parent).chmod(0o755)
-            for directory in directories:
-                (Path(parent) / directory).chmod(0o755)
-        staging.rename(output)
-        staging = None
-        print(json.dumps({'verified_files': completed, 'bytes': byte_count, 'output': '_site', 'runtime_external_host_dependency': False}), flush=True)
-    finally:
-        if staging is not None:
-            shutil.rmtree(staging)
 
 if __name__ == '__main__':
     main()
