@@ -3,7 +3,7 @@
   "albums": 71,
   "photos": 71,
   "imageFiles": 314,
-  "totalBytes": 136103708,
+  "totalBytes": 136103706,
   "files": [
     {
       "path": "album-overlay.js",
@@ -1915,9 +1915,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 2329,
-      "sha256": "e3d6cb557e52afe5db1562ca7336675c5f12df74adfa3d67264494b56c1cc399",
-      "sourceSha256": "e3d6cb557e52afe5db1562ca7336675c5f12df74adfa3d67264494b56c1cc399"
+      "bytes": 2321,
+      "sha256": "1ac1c5c4b7a7d6a4867746bfdd248b6efff91a65f13b80241abb47c188c487bd",
+      "sourceSha256": "1ac1c5c4b7a7d6a4867746bfdd248b6efff91a65f13b80241abb47c188c487bd"
     },
     {
       "path": "photo-loading.js",
@@ -1927,9 +1927,9 @@
     },
     {
       "path": "style.css",
-      "bytes": 26592,
-      "sha256": "5158fb24afcaa1df248fa2e0176e18d542875f51832a5e96214917ef42da1cbf",
-      "sourceSha256": "5158fb24afcaa1df248fa2e0176e18d542875f51832a5e96214917ef42da1cbf"
+      "bytes": 26598,
+      "sha256": "568558ae6e36977569595ce8a9d703c5f10f9889ed7602553d8c4ddebea5ae62",
+      "sourceSha256": "568558ae6e36977569595ce8a9d703c5f10f9889ed7602553d8c4ddebea5ae62"
     }
   ]
 }

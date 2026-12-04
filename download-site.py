@@ -17,7 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent
 PRODUCTION_BASE = 'https://jie-visual-archive.vercel.app/'
-MANIFEST_SHA256 = '5402dc2e822b92d12fd3a1ab14c5930e6bfd831bc60f09fdc2d97c38a8fdb6e9'
+MANIFEST_SHA256 = '1e788d8087433e30f4c81e6303cbfb2c1ed928a62379e022af443605e0796cf8'
 
 def require(condition, message):
     if not condition:
@@ -41,7 +41,7 @@ def main():
     manifest = json.loads(manifest_bytes)
     entries = manifest['files']
     require(len(entries) == len({entry['path'] for entry in entries}) == 321, 'Unexpected or duplicate public file list')
-    require(sum(entry['bytes'] for entry in entries) == manifest['totalBytes'] == 136103708, 'Unexpected public byte count')
+    require(sum(entry['bytes'] for entry in entries) == manifest['totalBytes'] == 136103706, 'Unexpected public byte count')
     for entry in entries:
         relative = PurePosixPath(entry['path'])
         require(not relative.is_absolute() and relative.as_posix() == entry['path'], 'Noncanonical public path rejected')
@@ -61,7 +61,7 @@ def main():
             return self.http_error_302(request, response, 307, message, headers)
 
     archive_path = ROOT / 'site-update.zip'
-    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == '804ce7dc5fe2e55005a1595a3517ca7e1583296e0aec4ffbca284e73f305e736', 'Site update ZIP SHA-256 mismatch')
+    require(hashlib.sha256(archive_path.read_bytes()).hexdigest() == 'a8ba4d9437300b8b30af841799249268c52d51134777682bab8c75a2408f3e19', 'Site update ZIP SHA-256 mismatch')
     entry_sizes = {entry['path']: entry['bytes'] for entry in entries}
     replacements = {}
     with ZipFile(archive_path) as archive:
@@ -117,7 +117,7 @@ def main():
                 for job in jobs:
                     job.cancel()
                 raise
-        require(completed == 321 and byte_count == 136103708, 'Incomplete public download')
+        require(completed == 321 and byte_count == 136103706, 'Incomplete public download')
         actual = sorted(p.relative_to(staging).as_posix() for p in staging.rglob('*') if p.is_file())
         require(actual == sorted(entry['path'] for entry in entries), 'Unexpected output file')
         for parent, directories, _ in os.walk(staging):
