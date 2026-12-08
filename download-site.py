@@ -9,8 +9,8 @@ import tempfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
-MANIFEST_SHA256 = '9611e316079e05c28565af2bd25ebe7109d64d8f15fa528f82a97e6122f9f5ad'
-PARTS = {'site-update.zip': 'c135b4ffb25774ed8008259e18be954014ce2490e11ac219fb588f77e3b38677', 'site-update-02.zip': 'cd7a646574e29424cf12d1c6f7363c97de4251f013854706b89783066b2025cf', 'site-update-03.zip': '841e2ecd23c217e9468719370ac5d2b7b5611e3261731772a90e744bad0ba9ed', 'site-update-04.zip': '3d8ccecf48207774a15a1680fc7d1672be6ed49bd4139e0fe7c20d84cd40aa4f'}
+MANIFEST_SHA256 = 'a7460e7fec6a26aa9bd045c61bcb78fc8bd1cf2c94dd6cd0f3bfbbbef8d15cdb'
+PARTS = {'site-update.zip': '52c06f95cc60e1625f4b2848e275fd9d3c8b6883b8f248dddab8b5466f0e26fc', 'site-update-02.zip': '1c23e8d1f758ef8a86d96dbc635c0dc281a32eb489acb4cbd0e834a84428e27b', 'site-update-03.zip': '828b521cabe22a4137f9d9c954a0bcbd232152b1d42409e09a4426f27bf86e67', 'site-update-04.zip': '31de03cd862e8f3443d9a562225b6f683acbbbe0409acd0f8b6cbd881e98ef77'}
 ENTRIES = {'index.html', 'robots.txt', 'app.js', 'content.js', 'photo-loading.js',
            'album-overlay.js', 'style.css', 'assets/favicon.svg'}
 

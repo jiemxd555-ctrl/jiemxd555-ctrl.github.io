@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "tier": "A",
-  "albums": 71,
-  "photos": 71,
-  "imageFiles": 426,
-  "totalBytes": 38538568,
+  "albums": 73,
+  "photos": 73,
+  "imageFiles": 438,
+  "totalBytes": 39389166,
   "files": [
     {
       "path": "album-overlay.js",
@@ -94,6 +94,13 @@
       "detail": false
     },
     {
+      "path": "assets/display/04201034baefdaf778f2ab52.jpg",
+      "bytes": 48471,
+      "sha256": "04201034baefdaf778f2ab52b5fc2e7364638767bf1086798c0f4e762aa7144f",
+      "workId": "eno-067",
+      "detail": false
+    },
+    {
       "path": "assets/display/04ed74b5f2970bac355562e0.webp",
       "bytes": 17954,
       "sha256": "04ed74b5f2970bac355562e0e3c7c6f186868aecb624e3d7ee2cd73e7b2c97f8",
@@ -112,6 +119,13 @@
       "bytes": 19118,
       "sha256": "0696c5c62e86d06be037cbe8b5e947757e1cc4f2c216a43508623dc25241f10f",
       "workId": "eno-003",
+      "detail": false
+    },
+    {
+      "path": "assets/display/08cd0fb11389bc5820aa99d5.jpg",
+      "bytes": 19574,
+      "sha256": "08cd0fb11389bc5820aa99d548e88eb73588974ea4fc99ed432894154c7bc1be",
+      "workId": "eno-068",
       "detail": false
     },
     {
@@ -507,6 +521,13 @@
       "detail": false
     },
     {
+      "path": "assets/display/2dd90cc4fd2578a4252073ae.webp",
+      "bytes": 25098,
+      "sha256": "2dd90cc4fd2578a4252073ae2e552a23ded39fd66f6e7d122fad43114bc49a35",
+      "workId": "eno-068",
+      "detail": false
+    },
+    {
       "path": "assets/display/2e851274ff83d1e167ff43de.jpg",
       "bytes": 111653,
       "sha256": "2e851274ff83d1e167ff43dea17b391b158ff747b0fa512be1346fad0673caa9",
@@ -591,6 +612,13 @@
       "detail": true
     },
     {
+      "path": "assets/display/3453acaf48814324c3eb15f4.webp",
+      "bytes": 67100,
+      "sha256": "3453acaf48814324c3eb15f4ae108808a95c78c2e21d72f3e06fbb49033fe380",
+      "workId": "eno-067",
+      "detail": false
+    },
+    {
       "path": "assets/display/34b53b7d869d829c85f9b7d4.jpg",
       "bytes": 107021,
       "sha256": "34b53b7d869d829c85f9b7d43f6b69cf02e67c5c2b4b43d79a27af67ade60d18",
@@ -623,6 +651,13 @@
       "bytes": 23881,
       "sha256": "3684162b7e674b918ab6459ae998a4482de3d39c9f5c46ea3c360d4e2cc1e33f",
       "workId": "aigc-crevice",
+      "detail": false
+    },
+    {
+      "path": "assets/display/3748dfb5057ef35a806d81f1.webp",
+      "bytes": 35022,
+      "sha256": "3748dfb5057ef35a806d81f1e114d59c3d4d62e41b3545aa7c1343054c538291",
+      "workId": "eno-067",
       "detail": false
     },
     {
@@ -883,6 +918,13 @@
       "sha256": "4f4a663f5d63575013f41dd70dec090dc09cc6a3604baff392a708a51c09be08",
       "workId": "eno-057",
       "detail": false
+    },
+    {
+      "path": "assets/display/4fa57c8425ccd4dab13a64b4.jpg",
+      "bytes": 192386,
+      "sha256": "4fa57c8425ccd4dab13a64b4862e3c3813858b1a6fcd318042ff9c29bd291586",
+      "workId": "eno-067",
+      "detail": true
     },
     {
       "path": "assets/display/51053732294a23feb33a48fb.webp",
@@ -1760,6 +1802,13 @@
       "detail": false
     },
     {
+      "path": "assets/display/9f206615cc8b2caf0daa0d17.webp",
+      "bytes": 11988,
+      "sha256": "9f206615cc8b2caf0daa0d174abbdd0d58abf583f74bb0ead73a6b55aa61213e",
+      "workId": "eno-068",
+      "detail": false
+    },
+    {
       "path": "assets/display/9f296a7b64c21a4719659236.webp",
       "bytes": 34200,
       "sha256": "9f296a7b64c21a4719659236440c52a433937b6ad08d288d668ec37ccbb828e7",
@@ -1800,6 +1849,13 @@
       "sha256": "a240c8e1875d4defd7e3ea894808c1f9cb7cde09de55ce5369a9f6ee4d878658",
       "workId": "eno-015",
       "detail": false
+    },
+    {
+      "path": "assets/display/a24ea9a56a4e683d3b39943d.jpg",
+      "bytes": 122227,
+      "sha256": "a24ea9a56a4e683d3b39943db2cec4b58fa84ed76ac14d0f16c9e9ed3a3752b1",
+      "workId": "eno-068",
+      "detail": true
     },
     {
       "path": "assets/display/a2aaae4d4466c53f7f993d48.jpg",
@@ -2045,6 +2101,13 @@
       "sha256": "b5b6469d70284d16acdcfffb92938753219dadaa6894484fea21b196585bf964",
       "workId": "eno-028",
       "detail": false
+    },
+    {
+      "path": "assets/display/b5ff5fa033beb09ffb4edea8.webp",
+      "bytes": 53972,
+      "sha256": "b5ff5fa033beb09ffb4edea8ef513ea3b57b0e40fb2d4bd5c4c24f1ad33dbc09",
+      "workId": "eno-068",
+      "detail": true
     },
     {
       "path": "assets/display/b6b36377dea450c9675f4d0d.jpg",
@@ -2656,6 +2719,13 @@
       "detail": true
     },
     {
+      "path": "assets/display/e53eae8606fa2a63c2b98941.webp",
+      "bytes": 128630,
+      "sha256": "e53eae8606fa2a63c2b9894126a2ff48e6fc41a8d63035a46998ccc82f577521",
+      "workId": "eno-067",
+      "detail": true
+    },
+    {
       "path": "assets/display/e5837da55156a62caad157c4.jpg",
       "bytes": 69408,
       "sha256": "e5837da55156a62caad157c49a5d06711eee3d5a68b03160cf41339d814a6ff3",
@@ -2716,6 +2786,13 @@
       "bytes": 150574,
       "sha256": "e844f6a465ad49c02fec8f53a3b1c5f47a38bc3c66a944cd7b8402cae6ceb7f5",
       "workId": "eno-036",
+      "detail": false
+    },
+    {
+      "path": "assets/display/e8ffd4819140071c242e6c67.jpg",
+      "bytes": 97024,
+      "sha256": "e8ffd4819140071c242e6c67a1b09a8b73f658330492c0101f24466d19574b60",
+      "workId": "eno-067",
       "detail": false
     },
     {
@@ -2950,6 +3027,13 @@
       "detail": true
     },
     {
+      "path": "assets/display/fad0f9428948bedae22bd090.jpg",
+      "bytes": 46083,
+      "sha256": "fad0f9428948bedae22bd090b783a74b9527eca1ead19fc3ec36745433712c0f",
+      "workId": "eno-068",
+      "detail": false
+    },
+    {
       "path": "assets/display/fae4b35e2a95ad4ba50f9fee.webp",
       "bytes": 101712,
       "sha256": "fae4b35e2a95ad4ba50f9fee25ab686879fa5b180cd13a2918af9117ad0339ef",
@@ -3005,13 +3089,13 @@
     },
     {
       "path": "content.js",
-      "bytes": 107288,
-      "sha256": "d77eef3518a6bad3750947df5044859ffb2020a3449b3b6dbedd5ee7102ef117"
+      "bytes": 110311,
+      "sha256": "b89a2d717fa011022be22f6a242109c7a3382f4b5656337ae7ea6e2eb1c8c4b7"
     },
     {
       "path": "index.html",
       "bytes": 2316,
-      "sha256": "f7ec2d59a929aa3fdfd8d5d0e8667c151d43418448a113352073863f8d3ec4e8"
+      "sha256": "3c73132d66826c4e75c0c1a031535dbb25f7f4bd9e516647a52d93e63c7888cf"
     },
     {
       "path": "photo-loading.js",
