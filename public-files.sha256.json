@@ -4,17 +4,17 @@
   "albums": 73,
   "photos": 73,
   "imageFiles": 438,
-  "totalBytes": 39389166,
+  "totalBytes": 40473403,
   "files": [
     {
       "path": "album-overlay.js",
-      "bytes": 17948,
-      "sha256": "6e1e91e98b7b1fa0dbded089d01030a3c03ee20d548c8cc9ad54d1603374dd7d"
+      "bytes": 18182,
+      "sha256": "0446a9bce871d8d40931ce2d5f7615dfb1de9a8b1421c6ed5c6dbfae9a4effb9"
     },
     {
       "path": "app.js",
-      "bytes": 15754,
-      "sha256": "085f38c160b1f82c028d4c53aa4b030c0b55d53381fc568bfc65d033ef4af00e"
+      "bytes": 16118,
+      "sha256": "87554477b31615bd11a052a312338886ec09ddba68719b5216bcdaa49f50d853"
     },
     {
       "path": "assets/display/004098f702603092c9ee7839.webp",
@@ -3089,18 +3089,18 @@
     },
     {
       "path": "content.js",
-      "bytes": 110311,
-      "sha256": "b89a2d717fa011022be22f6a242109c7a3382f4b5656337ae7ea6e2eb1c8c4b7"
+      "bytes": 563009,
+      "sha256": "9c228f16594cb81102c7f7323906a8e9847d38eb77161bdc86fca821e500d51c"
     },
     {
       "path": "index.html",
-      "bytes": 2316,
-      "sha256": "3c73132d66826c4e75c0c1a031535dbb25f7f4bd9e516647a52d93e63c7888cf"
+      "bytes": 632908,
+      "sha256": "d4b8b6f17b761394a24643ac25b42ef0d1c00304d069f4c63e1b86eec25de31a"
     },
     {
       "path": "photo-loading.js",
-      "bytes": 6532,
-      "sha256": "23100f872f604242eac6238ad8a63db2ba9973522b0d5bc1b02c1ff89d53bb1c"
+      "bytes": 6698,
+      "sha256": "5ac9774b7214970bba1498efb6f3e4fba897eeee854672aad6588b7731a5d8c8"
     },
     {
       "path": "robots.txt",
@@ -3109,8 +3109,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 26598,
-      "sha256": "568558ae6e36977569595ce8a9d703c5f10f9889ed7602553d8c4ddebea5ae62"
+      "bytes": 26781,
+      "sha256": "0448e495adf99ae39324adfa861f57baf57ffd15ff0ddf21e61c6ff35b2b0b78"
     }
   ]
 }
